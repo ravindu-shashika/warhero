@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Lora", "Noto Serif", "Noto Sans Sinhala", "Noto Sans Tamil", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans", "Noto Sans Sinhala", "Noto Sans Tamil", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", "Noto Sans", ui-monospace, SFMono-Regular, monospace;
+
+  --color-alabaster: #FBF9F5;
+  --color-limestone: #F3EFE6;
+  --color-parchment: #E5DDD0;
+  --color-obsidian: #181615;
+  --color-charcoal: #292524;
+  --color-stone-muted: #665F57;
+  --color-crimson: #8D153A;
+  --color-crimson-deep: #690E2B;
+  --color-brass: #B47B12;
+  --color-brass-light: #E5A928;
+  --color-flag-green: #00534E;
+  --color-flag-orange: #C2590A;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FBF9F5;
+    color: #181615;
+    font-family: var(--font-sans);
+    font-variant-numeric: lining-nums tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html:lang(si),
+  html:lang(ta) {
+    --font-sans: "Noto Sans", "Noto Sans Sinhala", "Noto Sans Tamil", system-ui, sans-serif;
+    --font-serif: "Noto Serif", "Lora", "Noto Sans Sinhala", "Noto Sans Tamil", Georgia, serif;
+  }
+
+  .font-serif,
+  .font-mono {
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
